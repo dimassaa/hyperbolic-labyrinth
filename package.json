@@ -1,0 +1,10 @@
+{
+  "name": "hyperbolic-labyrinth",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A playable perfect maze on hyperbolic {p,q} tilings in the Poincaré disk.",
+  "license": "MIT",
+  "scripts": {
+    "test": "node test.js"
+  }
+}

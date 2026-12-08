@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Hyperbolic Labyrinth</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="stage" aria-label="A hyperbolic maze drawn in the Poincaré disk. Click a neighbouring cell to move."></canvas>
+
+<header class="hud title-plate">
+  <div class="kicker">A maze in the Poincaré disk</div>
+  <h1>Hyperbolic Labyrinth</h1>
+  <div class="sub" id="subtitle">{4,5} · seed —</div>
+</header>
+
+<section class="hud stats" aria-live="polite">
+  <div class="stat">
+    <span class="label">lanterns</span>
+    <span class="lanterns" id="lanterns">◇ ◇ ◇</span>
+  </div>
+  <div class="stat">
+    <span class="label">steps</span>
+    <span class="value" id="steps">0</span>
+  </div>
+</section>
+
+<nav class="hud controls">
+  <div class="universes" role="group" aria-label="Tiling">
+    <button type="button" data-p="4" data-q="5" class="active">{4,5}</button>
+    <button type="button" data-p="5" data-q="4">{5,4}</button>
+    <button type="button" data-p="3" data-q="7">{3,7}</button>
+    <button type="button" data-p="7" data-q="3">{7,3}</button>
+  </div>
+  <button type="button" id="new-maze" class="primary">new labyrinth</button>
+  <button type="button" id="about-open">about</button>
+</nav>
+
+<div class="hud hint" id="hint">
+  Click a neighbouring cell. The world re-centres around you.
+</div>
+
+<div class="overlay hidden" id="about" role="dialog" aria-modal="true" aria-labelledby="about-title">
+  <div class="card">
+    <div class="kicker">about this place</div>
+    <h2 id="about-title">A plane that cannot fit in space.</h2>
+    <p>
+      Each universe is a <b>regular {p,q} tiling of the hyperbolic plane</b>:
+      q p-gons meet at every vertex. The default {4,5} has five squares at every
+      corner. The Poincaré disk fits this infinite surface inside one circle;
+      the rim is infinitely far away.
+    </p>
+    <p>
+      Every move applies a <b>Möbius transformation</b>, an isometry of the
+      disk. Your new cell is the same size as the old one; the space is not a
+      trick of perspective.
+    </p>
+    <p>
+      Find <b>three lanterns</b>. Gold marks on the horizon point toward them,
+      but walls still matter. The seed in the subtitle identifies this maze.
+    </p>
+    <div class="card-actions">
+      <button type="button" id="about-close" class="primary">return to the maze</button>
+    </div>
+  </div>
+</div>
+
+<div class="overlay hidden" id="win" role="dialog" aria-modal="true" aria-labelledby="win-title">
+  <div class="card">
+    <div class="kicker">three lanterns found</div>
+    <h2 id="win-title">The labyrinth loosens its hold.</h2>
+    <p id="win-stats"></p>
+    <div class="card-actions">
+      <button type="button" id="win-new" class="primary">another labyrinth</button>
+      <button type="button" id="win-close">keep wandering</button>
+    </div>
+  </div>
+</div>
+
+<script src="hyperbolic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

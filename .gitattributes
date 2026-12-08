@@ -1,0 +1,7 @@
+# Normalise text line endings; never treat images as text.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
