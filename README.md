@@ -6,6 +6,8 @@ through a Möbius isometry. Find three lanterns.
 
 ![Hyperbolic Labyrinth](screenshot.png)
 
+*Seeded run: `{4,5}`, seed `PRIM1`, 14 moves.*
+
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 ![Dependencies](https://img.shields.io/badge/dependencies-none-brightgreen)
 ![Vanilla JavaScript](https://img.shields.io/badge/JavaScript-vanilla-f7df1e?logo=javascript&logoColor=black)
@@ -17,12 +19,12 @@ through a Möbius isometry. Find three lanterns.
   `450°`), so the tiling bends into the hyperbolic plane. Each square has
   hyperbolic angles of `72°`; the missing `72°` is the curvature.
 - The whole infinite surface fits inside one **Poincaré disk**. The rim is
-  infinitely far away, but the app still draws every cell as a real geodesic
-  arc.
+  infinitely far away, but every cell in the generated patch is still drawn
+  with real geodesic arcs.
 - Every move is a **Möbius transformation**, an isometry. The new cell is the
   same size as the old one. A finite 597-cell patch therefore feels unbounded.
 - No WebGL, no engine, no dependencies: the geometry, maze, camera and
-  rendering are implemented from first principles in about 900 lines of
+  rendering are implemented from first principles in about 1,100 lines of
   vanilla JavaScript and Canvas 2D.
 
 ## Features
